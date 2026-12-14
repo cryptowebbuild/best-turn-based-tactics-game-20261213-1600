@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ironvale Tactics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-badge">IRONVALE TACTICS</span>
+        <select id="mapSelect" aria-label="Battlefield"></select>
+        <span id="turnBadge" class="turn-badge">ROUND 1 · PLAYER PHASE</span>
+      </div>
+      <div id="turnOrderBar" class="turn-order" aria-label="Turn Order"></div>
+      <div class="top-actions">
+        <button id="muteBtn" class="btn btn-ghost" title="Toggle Audio">SFX ON</button>
+        <button id="endTurnBtn" class="btn btn-primary">End Turn (Space)</button>
+        <button id="resetBtn" class="btn btn-ghost">New Battle (R)</button>
+      </div>
+    </header>
+
+    <main id="arena">
+      <aside id="leftPanel" class="panel">
+        <div class="panel-title">SELECTED UNIT</div>
+        <div id="unitCard" class="unit-card"></div>
+
+        <div class="panel-title">ABILITIES</div>
+        <div id="abilityBar" class="ability-list"></div>
+
+        <div class="panel-title">TERRAIN</div>
+        <div id="terrainInfo" class="terrain-card">Hover a tile to inspect terrain modifiers.</div>
+      </aside>
+
+      <section id="boardWrap">
+        <canvas id="boardCanvas" width="760" height="580"></canvas>
+        <div id="banner" class="banner hidden"></div>
+      </section>
+
+      <aside id="rightPanel" class="panel">
+        <div class="panel-title">COMBAT PREVIEW</div>
+        <div id="previewCard" class="preview-card">Select a unit and hover a target in red range.</div>
+
+        <div class="panel-title">SQUAD STATUS</div>
+        <div id="rosterList" class="roster-list"></div>
+
+        <div class="panel-title">BATTLE LOG</div>
+        <div id="combatLog" class="combat-log"></div>
+      </aside>
+    </main>
+
+    <footer id="helpBar">
+      <span>Click unit to select</span>
+      <span>Blue tiles: Move</span>
+      <span>Red tiles: Attack</span>
+      <span>Keys: 1-2 Abilities · Tab Next Unit · Arrows/WASD Cursor · Space End Turn · R Restart</span>
+    </footer>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
